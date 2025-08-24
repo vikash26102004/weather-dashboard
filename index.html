@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Weather Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation" id="particles"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ Weather Dashboard</h1>
+            <p>Get real-time weather information for any city worldwide</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-container">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        placeholder="Enter city name or coordinates..."
+                        autocomplete="off"
+                    />
+                    <i class="fas fa-search input-icon"></i>
+                </div>
+                <button class="btn btn-primary" onclick="getWeather()" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+            </div>
+
+            <div class="search-container">
+                <button class="btn btn-secondary" onclick="getCurrentLocation()" id="locationBtn">
+                    <i class="fas fa-location-arrow"></i>
+                    My Location
+                </button>
+                <button class="btn btn-secondary" onclick="toggleUnit()" id="unitBtn">
+                    <i class="fas fa-thermometer-half"></i>
+                    Switch to °F
+                </button>
+            </div>
+
+            <div class="quick-cities">
+                <span style="color: rgba(255,255,255,0.8); font-weight: 500; margin-right: 10px;">Quick Search:</span>
+                <button class="city-btn" onclick="searchCity('Mumbai')">Mumbai</button>
+                <button class="city-btn" onclick="searchCity('Delhi')">Delhi</button>
+                <button class="city-btn" onclick="searchCity('Bangalore')">Bangalore</button>
+                <button class="city-btn" onclick="searchCity('Chennai')">Chennai</button>
+                <button class="city-btn" onclick="searchCity('Kolkata')">Kolkata</button>
+                <button class="city-btn" onclick="searchCity('Hyderabad')">Hyderabad</button>
+                <button class="city-btn" onclick="searchCity('Pune')">Pune</button>
+                <button class="city-btn" onclick="searchCity('Jaipur')">Jaipur</button>
+            </div>
+        </div>
+
+        <div id="weatherResult" class="weather-result">
+            <!-- Weather results will appear here -->
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Created by <a href="#" target="_blank">Vikash Kumar Burnwal</a> | Weather data by OpenWeatherMap</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
